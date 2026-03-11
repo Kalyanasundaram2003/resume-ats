@@ -1,0 +1,145 @@
+.hero {
+  text-align: center;
+  padding-bottom: 3rem;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 14px; border-radius: 50px;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--accent-soft);
+}
+
+.title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1.2rem;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-light);
+  max-width: 540px; margin: 0 auto;
+  font-weight: 300; line-height: 1.7;
+}
+
+.section { margin-bottom: 3.5rem; }
+
+.uploadCard {
+  background: var(--white);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 56px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  position: relative; overflow: hidden;
+}
+
+.uploadCard::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, var(--accent-light) 0%, transparent 70%);
+  opacity: 0; transition: opacity 0.3s;
+}
+
+.uploadCard:hover, .uploadCard.dragging {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.uploadCard:hover::before, .uploadCard.dragging::before { opacity: 1; }
+.uploadCard.hasFile { border-color: var(--green); border-style: solid; }
+
+.uploadIcon {
+  width: 64px; height: 64px;
+  background: var(--accent-light);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem;
+  font-size: 1.6rem;
+  position: relative; z-index: 1;
+}
+
+.uploadTitle {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.35rem; margin-bottom: 0.4rem;
+  position: relative; z-index: 1;
+}
+
+.uploadSub {
+  color: var(--ink-light); font-size: 0.875rem;
+  position: relative; z-index: 1;
+}
+
+.uploadTag {
+  display: inline-block;
+  background: var(--border); color: var(--ink-light);
+  font-size: 0.72rem; padding: 4px 10px;
+  border-radius: 50px; margin-top: 1rem;
+  position: relative; z-index: 1;
+}
+
+.error {
+  color: var(--red); font-size: 0.875rem;
+  margin-top: 0.75rem; text-align: center;
+}
+
+.analyseRow {
+  display: flex; align-items: center; gap: 12px;
+  justify-content: center; margin-top: 1.25rem;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.featureCard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+
+.featureCard::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: var(--accent);
+  transform: scaleX(0); transition: transform 0.3s;
+}
+
+.featureCard:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.featureCard:hover::after { transform: scaleX(1); }
+
+.featureIcon {
+  width: 42px; height: 42px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem; margin-bottom: 0.9rem;
+}
+
+.featureTitle { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem; }
+.featureDesc { font-size: 0.85rem; color: var(--ink-light); line-height: 1.5; }
+
+.featureBadge {
+  display: inline-block;
+  font-size: 0.68rem; font-weight: 600;
+  padding: 3px 8px; border-radius: 50px;
+  margin-top: 0.75rem; letter-spacing: 0.04em;
+}

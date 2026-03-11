@@ -1,0 +1,159 @@
+.header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+}
+
+.pageTitle {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem; color: var(--ink);
+}
+
+.headerActions { display: flex; gap: 10px; align-items: center; }
+
+.tabs {
+  display: flex; gap: 4px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px; margin-bottom: 1.5rem;
+  width: fit-content;
+}
+
+.tab {
+  padding: 9px 20px; border-radius: 8px;
+  font-size: 0.875rem; font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  border: none; background: none; cursor: pointer;
+  color: var(--ink-light);
+  transition: all 0.2s;
+}
+
+.tab:hover { color: var(--ink); }
+.activeTab { background: var(--ink); color: var(--white) !important; }
+
+.scoreCard { margin-bottom: 16px; }
+
+.scoreStatus {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.8rem; color: var(--green); font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.statusDot {
+  width: 8px; height: 8px;
+  background: var(--green); border-radius: 50%;
+  animation: pulse 2s infinite; display: inline-block;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.6; transform:scale(1.3); }
+}
+
+.scoreRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px; margin-bottom: 2rem;
+}
+
+.scoreBox {
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  padding: 18px; text-align: center;
+}
+
+.scoreNum {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.2rem; line-height: 1; margin-bottom: 4px;
+}
+
+.scoreLabel { font-size: 0.75rem; color: var(--ink-light); font-weight: 500; }
+
+.progressList { display: flex; flex-direction: column; gap: 14px; }
+
+.progressItem label {
+  display: flex; justify-content: space-between;
+  font-size: 0.875rem; font-weight: 500; margin-bottom: 6px;
+}
+
+.progressItem label span { color: var(--ink-light); font-weight: 400; }
+
+.progressTrack {
+  height: 6px; background: var(--border);
+  border-radius: 50px; overflow: hidden;
+}
+
+.progressFill {
+  height: 100%; border-radius: 50px;
+  animation: growBar 1.4s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+@keyframes growBar { from { width: 0 !important; } }
+
+.jdGrid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+
+@media (max-width: 640px) { .jdGrid { grid-template-columns: 1fr; } }
+
+.cardTitle {
+  font-size: 0.9rem; font-weight: 600;
+  margin-bottom: 1rem; color: var(--ink);
+}
+
+.jdTextarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px; font-size: 0.875rem;
+  color: var(--ink); background: var(--cream);
+  resize: vertical; outline: none;
+  transition: border-color 0.2s; line-height: 1.6;
+}
+.jdTextarea:focus { border-color: var(--accent); }
+
+.matchMeter {
+  background: var(--cream); border-radius: var(--radius-sm);
+  padding: 16px; display: flex; align-items: center; gap: 14px;
+}
+
+.matchPct {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.2rem; flex-shrink: 0;
+}
+
+.matchDesc { font-size: 0.825rem; color: var(--ink-light); line-height: 1.5; }
+
+.matchPlaceholder {
+  height: 180px; display: flex; align-items: center;
+  justify-content: center; text-align: center;
+}
+.matchPlaceholder p { color: var(--ink-faint); font-size: 0.9rem; max-width: 220px; line-height: 1.6; }
+
+.tagLabel {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-light); margin-bottom: 8px;
+}
+
+.tagRow { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.suggestionsList { display: flex; flex-direction: column; gap: 12px; }
+.suggestionCard { border-left: 3px solid var(--accent) !important; }
+
+.sugSection {
+  display: inline-block;
+  background: var(--accent-light); color: var(--accent);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 3px 10px;
+  border-radius: 50px; margin-bottom: 0.75rem;
+}
+
+.sugIssue { font-size: 0.875rem; color: var(--ink); margin-bottom: 0.5rem; }
+.sugFix   { font-size: 0.875rem; color: var(--ink-light); margin-bottom: 0.5rem; }
+
+.sugExample {
+  background: var(--cream); border-radius: 8px;
+  padding: 10px 14px; font-size: 0.825rem;
+  color: var(--ink-light); margin-top: 0.5rem; line-height: 1.5;
+}
+.sugExample span { font-weight: 600; color: var(--ink); }
