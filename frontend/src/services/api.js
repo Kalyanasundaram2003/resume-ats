@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const BASE = 'http://localhost:8000'
+const BASE = 'http://resume-ats-8xzr.onrender.com'
 
 export const api = {
   analyseResume: async (file) => {
